@@ -64,7 +64,7 @@
       "<h1>" + esc(title) + '</h1><span class="xp">⭐ ' + st.xp + "</span></div>";
   }
   function tabs(n, on) {
-    var t = [["learn", "📖", "सीखें"], ["class", "🧑‍🏫", "कक्षा में"], ["play", "🎮", "खेलें"], ["practice", "📝", "अभ्यास"]];
+    var t = [["learn", "📖", "सीखें"], ["class", "🧑‍🏫", "कक्षा में"], ["play", "🎮", "खेलें"], ["practice", "📝", "अभ्यास"], ["tika", "📋", "पाठ-टीका"]];
     return '<nav class="tabs"><div class="in">' + t.map(function (x) {
       return '<button class="' + (x[0] === on ? "on" : "") + '" data-go="#/ch/' + n + "/" + x[0] + '"><b>' + x[1] + "</b>" + x[2] + "</button>";
     }).join("") + "</div></nav>";
@@ -113,6 +113,7 @@
         '<div class="chead"><div class="one">' + esc(c.oneLine) + '</div><div class="small" style="margin-top:6px">✅ ' + d + " / " + c.concepts.length + " बातें समझ लीं</div></div>" +
         (c.map ? '<div class="mapcard"><div class="h">🗺️ पूरा पाठ एक नज़र में</div><div class="small">किसी डिब्बे को दबाइए, वही बात खुलेगी</div><div class="flbox">' +
           flowSVG(c.map, n, true) + '</div><a class="btn soft" href="#/ch/' + n + '/map">🔍 बड़ा करके देखिए</a></div>' : "") +
+        (c.tika && c.tika.length ? '<button class="tika-cta" data-go="#/ch/' + n + '/tika"><span>📋</span><span><b>पाठ-टीका तैयार है</b><br>रजिस्टर में लिखने के लिए हर कालांश की सुझाई पाठ-टीका, कॉपी करें बटन के साथ</span><span class="ck">›</span></button>' : "") +
         '<div class="path">' +
         stone("#/ch/" + n + "/intro", "🎯", "यह पाठ क्यों?", "1 मिनट: पाठ एक नज़र में", st.done[n + ":intro"]) +
         stone("#/ch/" + n + "/story", "📖", c.story.title, "शुरुआत की कहानी", st.done[n + ":story"]);
@@ -465,6 +466,32 @@
   }
 
   /* ---------------- practice tab ---------------- */
+  /* ---------------- पाठ-टीका: suggested register entry per period, copyable ---------------- */
+  function copyText(t, btn) {
+    function done() { btn.textContent = "✅ कॉपी हो गया"; setTimeout(function () { btn.textContent = "📋 कॉपी करें"; }, 2000); }
+    function fallback() {
+      var ta = document.createElement("textarea"); ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); done(); } catch (e) {}
+      ta.parentNode.removeChild(ta);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(done, fallback); else fallback();
+  }
+  function tikaPage(n) {
+    chapter(n).then(function (c) {
+      var t = c.tika || [];
+      var html = top("पाठ-टीका: पाठ " + lab(c), "#/ch/" + n + "/learn") + '<div class="pad">' +
+        '<div class="box blue"><div class="h">📋 सुझाई गई पाठ-टीका</div>हर कालांश (घंटी) की पाठ-टीका तैयार है। <b>कॉपी करें</b> दबाइए और रजिस्टर में लिखिए, ' +
+        'या WhatsApp/नोट्स में चिपकाइए। अपनी कक्षा के हिसाब से बदल भी सकते हैं।</div>';
+      if (!t.length) html += '<p class="small">इस पाठ की पाठ-टीका जल्द आएगी।</p>';
+      t.forEach(function (p, i) {
+        html += '<div class="tika"><div class="tika-h"><b>कालांश ' + p.no + " / " + t.length + "</b><span>" + esc(p.topic) + "</span></div><pre>" + esc(p.text) +
+          '</pre><button class="btn tika-copy" data-i="' + i + '">📋 कॉपी करें</button></div>';
+      });
+      app.innerHTML = html + "</div>" + tabs(n, "tika");
+      $$(".tika-copy").forEach(function (b) { b.onclick = function () { copyText(t[+b.getAttribute("data-i")].text, b); }; });
+    });
+  }
   function practice(n) {
     chapter(n).then(function (c) {
       app.innerHTML = top("किताब के अभ्यास", "#/") + '<div class="pad"><p class="small">किताब के सवाल, आसान उत्तर के साथ। पहले खुद सोचिए, फिर “उत्तर देखिए” दबाइए।</p>' +
@@ -571,6 +598,7 @@
     if (v === "class") return h[3] ? classOne(n, h[3]) : classList(n);
     if (v === "play") return h[3] === "tf" ? playTF(n) : h[3] === "words" ? playWords(n) : h[3] === "riddles" ? playRiddles(n) : playList(n);
     if (v === "practice") return practice(n);
+    if (v === "tika") return tikaPage(n);
     home();
   }
   window.addEventListener("hashchange", function () { route(); window.scrollTo(0, 0); });

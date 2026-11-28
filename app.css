@@ -173,6 +173,16 @@ table.cmp thead th:nth-child(2){border-radius:12px 0 0 12px}table.cmp thead th:l
 table.cmp tbody th{font-size:13px;color:var(--muted);text-align:left;padding:8px 6px 8px 0;vertical-align:top;width:18%}
 table.cmp td{background:#fff;border:1px solid var(--line);padding:10px;vertical-align:top;line-height:1.45}
 
+/* पाठ-टीका */
+.tika-cta{display:flex;align-items:center;gap:12px;width:calc(100% - 32px);margin:0 16px 12px;padding:12px 14px;border-radius:var(--r);border:2px solid #f6d77a;background:#fff6dc;text-align:left;font-size:16px;line-height:1.4}
+.tika-cta>:first-child{font-size:28px}
+.tika-cta .ck{margin-left:auto;font-size:22px}
+.tika{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;margin:0 0 14px}
+.tika-h{display:flex;flex-direction:column;margin-bottom:6px}
+.tika-h span{font-size:15px;color:var(--muted);line-height:1.4}
+.tika pre{white-space:pre-wrap;word-break:break-word;font-family:var(--font);font-size:16px;line-height:1.55;background:#fffdf6;border:1px dashed #ecdcc9;border-radius:12px;padding:10px 12px;margin:0 0 10px}
+.tika-copy{width:100%}
+
 /* ---------------- tablet and laptop (phones above are unchanged) ---------------- */
 @media (min-width: 760px) {
   #app{max-width:1180px;padding:0 24px 120px}
@@ -194,6 +204,8 @@ table.cmp td{background:#fff;border:1px solid var(--line);padding:10px;vertical-
   .path .stone.big{grid-column:1/-1}
   .stone:hover{border-color:#f5c48c}
   .pad{padding:0 8px}
+  .tika-cta{width:auto;margin:0 8px 14px}
+  .tika-copy{width:auto;padding-left:28px;padding-right:28px}
   /* step player: a comfortable reading column, centred */
   .prog,.screen{max-width:900px;margin-left:auto;margin-right:auto;width:100%}
   .screen{padding:22px 8px}
