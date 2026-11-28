@@ -3,13 +3,14 @@
   "use strict";
   var app = document.getElementById("app");
   var BOOK = null, CH = {};
-  /* which class: 6 (data/, progress "ss6.v1", unchanged since v1) or 7 (data/c7/, progress "ss7.v1") */
-  var qc = (location.search.match(/[?&]c=(6|7)\b/) || [])[1], CLS = 6;
-  try { if (qc) localStorage.setItem("ss.cls", qc); CLS = +localStorage.getItem("ss.cls") === 7 ? 7 : 6; } catch (e) {}
+  /* which class: 6 (data/, progress "ss6.v1", unchanged since v1), 7 (data/c7/, "ss7.v1"), 8 (data/c8/, "ss8.v1") */
+  var CLASSES = [6, 7, 8];
+  var qc = (location.search.match(/[?&]c=(6|7|8)\b/) || [])[1], CLS = 6;
+  try { if (qc) localStorage.setItem("ss.cls", qc); var sc = +localStorage.getItem("ss.cls"); CLS = CLASSES.indexOf(sc) >= 0 ? sc : 6; } catch (e) {}
   if (qc) CLS = +qc;
-  var KEY = CLS === 7 ? "ss7.v1" : "ss6.v1", DATA = CLS === 7 ? "data/c7/" : "data/";
+  var KEY = "ss" + CLS + ".v1", DATA = CLS === 6 ? "data/" : "data/c" + CLS + "/";
   var st = load();
-  if (!st.name) { try { var o = JSON.parse(localStorage.getItem(CLS === 7 ? "ss6.v1" : "ss7.v1")) || {}; if (o.name) st.name = o.name; } catch (e) {} }
+  if (!st.name) { CLASSES.forEach(function (k) { if (st.name || k === CLS) return; try { var o = JSON.parse(localStorage.getItem("ss" + k + ".v1")) || {}; if (o.name) st.name = o.name; } catch (e) {} }); }
   function setClass(k) { try { localStorage.setItem("ss.cls", String(k)); } catch (e) {} location.hash = "#/"; location.reload(); }
   function lab(c) { return c.label != null ? c.label : c.no; }
 
@@ -78,7 +79,7 @@
       var hi = st.name ? "नमस्ते " + esc(st.name) + " जी! आज एक नई बात समझते हैं।" :
         'आपका नाम?<div class="namebox"><input id="nm" placeholder="जैसे: सुनीता" maxlength="30"><button id="nmok">ठीक</button></div>';
       var html = top("शिक्षक साथी") +
-        '<div class="clspick">' + [6, 7].map(function (k) { return '<button data-cls="' + k + '" class="' + (k === CLS ? "on" : "") + '">कक्षा ' + k + "</button>"; }).join("") + "</div>" +
+        '<div class="clspick">' + CLASSES.map(function (k) { return '<button data-cls="' + k + '" class="' + (k === CLS ? "on" : "") + '">कक्षा ' + k + "</button>"; }).join("") + "</div>" +
         '<div class="hero"><h2>कक्षा ' + CLS + ' · सामाजिक विज्ञान</h2><p>' + esc(b.title) + '</p><div class="hi">' + hi + "</div></div>" +
         '';
       (function () {
