@@ -84,6 +84,7 @@
         '';
       (function () {
         var lastPart = null;
+        html += '<div class="chaps">';  /* a grid on laptops (app.css @media), a plain list on phones */
         b.chapters.forEach(function (c) {
           if (c.part && c.part !== lastPart) { lastPart = c.part; html += '<div class="sec-h">' + esc(c.part) + "</div>"; }
           if (c.live) {
@@ -94,7 +95,7 @@
             html += '<div class="chap off"><div class="no">' + esc(lab(c)) + '</div><div><div class="t">' + esc(c.title) + '</div><div class="s">जल्द आ रहा है</div></div></div>';
           }
         });
-        html += '<div class="tip">📲 <b>ऐप की तरह रखिए:</b> Chrome में ऊपर ⋮ दबाइए → <b>“होम स्क्रीन में जोड़ें”</b>। एक बार खोलने के बाद यह बिना इंटरनेट भी चलेगा।</div>' +
+        html += '</div><div class="tip">📲 <b>ऐप की तरह रखिए:</b> Chrome में ऊपर ⋮ दबाइए → <b>“होम स्क्रीन में जोड़ें”</b>। एक बार खोलने के बाद यह बिना इंटरनेट भी चलेगा।</div>' +
           '<div class="tip">🔊 हर पन्ने पर नीचे 🔊 बटन है। दबाइए, फ़ोन पढ़कर सुनाएगा।</div>';
         app.innerHTML = html;
         $$("[data-cls]").forEach(function (x) { x.onclick = function () { var k = +x.getAttribute("data-cls"); if (k !== CLS) setClass(k); }; });

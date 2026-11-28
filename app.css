@@ -172,3 +172,39 @@ table.cmp thead th:first-child{background:transparent}
 table.cmp thead th:nth-child(2){border-radius:12px 0 0 12px}table.cmp thead th:last-child{border-radius:0 12px 12px 0;background:#1c7ed6}
 table.cmp tbody th{font-size:13px;color:var(--muted);text-align:left;padding:8px 6px 8px 0;vertical-align:top;width:18%}
 table.cmp td{background:#fff;border:1px solid var(--line);padding:10px;vertical-align:top;line-height:1.45}
+
+/* ---------------- tablet and laptop (phones above are unchanged) ---------------- */
+@media (min-width: 760px) {
+  #app{max-width:1180px;padding:0 24px 120px}
+  .top{padding:16px 8px 10px}
+  .top h1{font-size:22px}
+  .clspick{max-width:560px;margin:10px 8px 0}
+  .hero{margin:14px 8px 20px;padding:28px 32px}
+  .hero h2{font-size:34px}
+  /* home: chapters as cards in a grid, book headings across the full width */
+  .chaps{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px;margin:0 8px}
+  .chaps .sec-h{grid-column:1/-1;margin:14px 0 0}
+  .chaps .chap{width:auto;margin:0;height:100%;align-items:flex-start}
+  .chaps .chap:hover{border-color:#f5c48c;box-shadow:0 4px 14px #e8590c1f}
+  .tip{max-width:760px}
+  /* lesson page: concept stones in two columns */
+  .chead,.mapcard{margin-left:8px;margin-right:8px}
+  .path{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 8px}
+  .path .stone{margin:0}
+  .path .stone.big{grid-column:1/-1}
+  .stone:hover{border-color:#f5c48c}
+  .pad{padding:0 8px}
+  /* step player: a comfortable reading column, centred */
+  .prog,.screen{max-width:900px;margin-left:auto;margin-right:auto;width:100%}
+  .screen{padding:22px 8px}
+  .screen h2{font-size:30px}
+  .art{max-width:640px;margin-left:auto;margin-right:auto}
+  .opts{display:grid;grid-template-columns:1fr 1fr}
+  .nav .in,.tabs .in{max-width:900px}
+  .tabs button{flex-direction:row;justify-content:center;gap:8px;font-size:16px;padding:12px 4px}
+  .tabs button b{font-size:22px}
+}
+@media (min-width: 1200px) {
+  html,body{font-size:20px}
+  .chaps{grid-template-columns:repeat(3,1fr)}
+}
