@@ -1,5 +1,5 @@
 /* Offline: the app shell is saved at install; each chapter is saved the first time it is opened. Bump VERSION on every release. */
-const VERSION = "ss-v21b-c8-notes-2026-11-28";
+const VERSION = "ss-v22-c8-bhugol4-2026-11-28";
 const FILES = ["./", "index.html", "app.css", "app.js", "manifest.webmanifest", "data/book.json", "data/c7/book.json", "data/c8/book.json", "icons/icon-192.png", "icons/icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(FILES))); self.skipWaiting(); });
 self.addEventListener("activate", e => {
